@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Setup Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 min-h-screen">
+    <!-- iPhone Frame -->
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="iphone-frame">
+            <div class="iphone-screen">
+                <!-- Setup Page Content -->
+                <div class="h-full bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex flex-col">
+                    
+                    <!-- Header -->
+                    <div class="bg-white/80 backdrop-blur-lg border-b border-white/20 px-6 py-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 via-pink-600 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <span class="text-white text-lg">💪</span>
+                                </div>
+                                <div>
+                                    <h1 class="font-bold text-lg bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                                        Profile Setup
+                                    </h1>
+                                    <p class="text-xs text-gray-500">Step <span id="currentStep">1</span> of 4</p>
+                                </div>
+                            </div>
+                            <!-- Progress Bar -->
+                            <div class="w-16 h-2 bg-gray-200 rounded-full">
+                                <div id="progressBar" class="h-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full transition-all duration-300" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Setup Content -->
+                    <div class="flex-1 px-6 py-8">
+                        <!-- Step 1: Gender -->
+                        <div id="step1" class="setup-step active">
+                            <div class="text-center mb-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl">👤</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2">What's your gender?</h2>
+                                <p class="text-gray-600">This helps us personalize your fitness experience</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <button class="gender-option w-full p-4 bg-white border-2 border-gray-200 rounded-xl hover:border-purple-500 hover:bg-purple-50 transition-all" data-gender="male">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                            <span class="text-xl">👨</span>
+                                        </div>
+                                        <span class="text-lg font-semibold text-gray-800">Male</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="gender-option w-full p-4 bg-white border-2 border-gray-200 rounded-xl hover:border-purple-500 hover:bg-purple-50 transition-all" data-gender="female">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+                                            <span class="text-xl">👩</span>
+                                        </div>
+                                        <span class="text-lg font-semibold text-gray-800">Female</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="gender-option w-full p-4 bg-white border-2 border-gray-200 rounded-xl hover:border-purple-500 hover:bg-purple-50 transition-all" data-gender="other">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                                            <span class="text-xl">🧑</span>
+                                        </div>
+                                        <span class="text-lg font-semibold text-gray-800">Other</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Age -->
+                        <div id="step2" class="setup-step">
+                            <div class="text-center mb-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl">🎂</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2">How old are you?</h2>
+                                <p class="text-gray-600">Age helps calculate your fitness targets</p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="age" class="block text-sm font-medium text-gray-700 mb-2">Your Age</label>
+                                    <input 
+                                        type="number" 
+                                        id="age" 
+                                        min="13" 
+                                        max="100"
+                                        class="w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-xl font-semibold"
+                                        placeholder="25"
+                                    >
+                                </div>
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-blue-600 text-lg">💡</span>
+                                        <p class="text-sm text-blue-800">Your age helps us recommend appropriate workout intensities and recovery times.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Height -->
+                        <div id="step3" class="setup-step">
+                            <div class="text-center mb-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl">📏</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2">What's your height?</h2>
+                                <p class="text-gray-600">We use this to calculate your BMI and calorie needs</p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="height" class="block text-sm font-medium text-gray-700 mb-2">Height (cm)</label>
+                                    <input 
+                                        type="number" 
+                                        id="height" 
+                                        min="100" 
+                                        max="250"
+                                        class="w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-xl font-semibold"
+                                        placeholder="175"
+                                    >
+                                </div>
+                                
+                                <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-green-600 text-lg">📊</span>
+                                        <p class="text-sm text-green-800">Height is used to calculate your Body Mass Index (BMI) and personalize your fitness goals.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Weight -->
+                        <div id="step4" class="setup-step">
+                            <div class="text-center mb-8">
+                                <div class="w-16 h-16 bg-gradient-to-br from-orange-100 to-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl">⚖️</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2">What's your weight?</h2>
+                                <p class="text-gray-600">This helps us track your progress and set realistic goals</p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="weight" class="block text-sm font-medium text-gray-700 mb-2">Weight (kg)</label>
+                                    <input 
+                                        type="number" 
+                                        id="weight" 
+                                        min="30" 
+                                        max="300"
+                                        step="0.1"
+                                        class="w-full px-4 py-4 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-center text-xl font-semibold"
+                                        placeholder="70.0"
+                                    >
+                                </div>
+                                
+                                <div class="bg-orange-50 border border-orange-200 rounded-xl p-4">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-orange-600 text-lg">🎯</span>
+                                        <p class="text-sm text-orange-800">We'll use your weight to calculate calories burned and track your progress over time.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="px-6 py-6 bg-white/50 backdrop-blur border-t border-white/20">
+                        <div class="flex gap-4">
+                            <button 
+                                id="backBtn" 
+                                class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                disabled
+                            >
+                                Back
+                            </button>
+                            <button 
+                                id="nextBtn" 
+                                class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 rounded-xl font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                disabled
+                            >
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

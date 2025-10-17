@@ -1,0 +1,321 @@
+/* iPhone Frame Styles */
+.iphone-frame {
+    width: 393px;
+    height: 852px;
+    background: linear-gradient(45deg, #1f1f23, #2d2d32);
+    border-radius: 50px;
+    padding: 8px;
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 40px 80px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.iphone-frame::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 30px;
+    background: #1f1f23;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+.iphone-frame::after {
+    content: '';
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    background: #333;
+    border-radius: 50%;
+    z-index: 11;
+}
+
+.iphone-screen {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 42px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Setup Page Styles */
+.setup-step {
+    display: none;
+}
+
+.setup-step.active {
+    display: block;
+}
+
+.gender-option.selected,
+.mood-option.selected,
+.workout-level.selected,
+.yoga-category.selected {
+    border-color: #8b5cf6 !important;
+    background-color: #f3e8ff !important;
+    transform: scale(1.02);
+}
+
+/* Tab Content Styles */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Navigation Styles */
+.nav-btn.active {
+    color: #8b5cf6 !important;
+}
+
+.nav-btn.active .p-1 {
+    background-color: #f3e8ff !important;
+}
+
+.nav-btn.active svg {
+    color: #8b5cf6 !important;
+}
+
+.nav-btn.active span {
+    color: #8b5cf6 !important;
+}
+
+.nav-btn:not(.active) .p-1 {
+    background: transparent;
+}
+
+.nav-btn:not(.active) .w-1 {
+    display: none;
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Hover Effects */
+
+.workout-level:hover,
+.yoga-category:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Mood Recommendation */
+#moodRecommendation.show {
+    display: block !important;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .iphone-frame {
+        width: 100%;
+        max-width: 393px;
+        height: 100vh;
+        max-height: 852px;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    
+    .iphone-frame::before,
+    .iphone-frame::after {
+        display: none;
+    }
+    
+    .iphone-screen {
+        border-radius: 0;
+        height: 100vh;
+    }
+}
+
+/* Custom Scrollbar */
+.iphone-screen::-webkit-scrollbar {
+    display: none;
+}
+
+.iphone-screen {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+
+/* Button Pulse Effect */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Loading State */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Custom Focus States */
+input:focus,
+button:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: #8b5cf6;
+    ring-opacity: 0.5;
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(45deg, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Card Hover Effects */
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Success Animation */
+@keyframes success {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-animation {
+    animation: success 0.6s ease-in-out;
+}
+
+/* Error State */
+.error {
+    border-color: #ef4444 !important;
+    background-color: #fef2f2 !important;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .iphone-frame {
+        background: linear-gradient(45deg, #0f0f0f, #1a1a1a);
+    }
+    
+    .iphone-frame::before {
+        background: #0f0f0f;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .iphone-frame {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .mood-option,
+    .gender-option,
+    .workout-level,
+    .yoga-category {
+        border-width: 3px;
+    }
+}
